@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Empleo — Plataforma Inclusiva de Desarrollo Profesional</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra Superior Global: Identidad, Navegación entre Segmentos y Accesibilidad -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">CE</span>
+        <div>
+          <h1 class="brand-title">Conecta Empleo</h1>
+          <p class="brand-subtitle">Desarrollo profesional accesible e inteligente</p>
+        </div>
+      </div>
+
+      <nav class="segment-nav" aria-label="Selector de interfaz por segmento">
+        <button class="seg-btn active" data-segment="seg1" aria-pressed="true">
+          1. Estudiantes / Egresados
+        </button>
+        <button class="seg-btn" data-segment="seg2" aria-pressed="false">
+          2. Profesionales / Reconversión
+        </button>
+        <button class="seg-btn" data-segment="seg3" aria-pressed="false">
+          3. Senior / Lectura Fácil
+        </button>
+      </nav>
+
+      <div class="a11y-controls" role="group" aria-label="Controles de accesibilidad">
+        <button type="button" id="font-dec" class="a11y-btn" title="Reducir tamaño de texto">A-</button>
+        <button type="button" id="font-reset" class="a11y-btn" title="Tamaño de texto normal">A</button>
+        <button type="button" id="font-inc" class="a11y-btn" title="Aumentar tamaño de texto">A+</button>
+        <button type="button" id="contrast-toggle" class="a11y-btn" aria-pressed="false">Alto Contraste</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main-content">
+    <!-- Toast de confirmación global (Visibilidad del estado del sistema) -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- =========================================================
+         PANTALLA 1: SEGMENTO 1 - ESTUDIANTES Y RECIÉN EGRESADOS
+         Enfoque Mobile-First, verificación previa, ruta de cursos,
+         recordatorios y Copiloto IA de Brechas con control de criterios
+    ========================================================== -->
+    <section id="seg1" class="segment-view active" aria-labelledby="seg1-heading">
+      <div class="section-header">
+        <div>
+          <span class="badge badge-primary">Segmento 1 · Estudiantes y Recién Egresados</span>
+          <h2 id="seg1-heading">Oportunidades iniciales y cierre de brechas</h2>
+          <p class="muted">Validación automática de requisitos antes de postular y ruta de aprendizaje recomendada.</p>
+        </div>
+        <div class="kpi-pill">
+          <strong>2</strong> postulaciones guardadas · <strong>1</strong> cierra pronto
+        </div>
+      </div>
+
+      <div class="grid-seg1">
+        <!-- Columna Principal: Ofertas con validación previa y confirmación única -->
+        <div class="stack">
+          <article class="card job-card">
+            <div class="card-top">
+              <div>
+                <span class="tag tag-success">94% Compatible con tu perfil</span>
+                <span class="tag tag-warning">⏰ Cierra en 2 días</span>
+              </div>
+              <button class="btn-icon reminder-btn" data-job="Practicante UX/UI Junior" aria-pressed="false">
+                🔔 Recordar fecha límite
+              </button>
+            </div>
+            <h3>Practicante Preprofesional de Diseño UX/UI</h3>
+            <p class="company">InnovaDigital Perú · Híbrido (Lima) · S/ 1,400 / mes</p>
+            <div class="req-box req-ok">
+              <strong>✓ Cumples el 100% de requisitos indispensables:</strong>
+              <span>Estudiante 8vo-10mo ciclo · Figma básico · Disponibilidad 30h/sem.</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-primary apply-btn" data-job-id="ux-jr" data-job-title="Practicante UX/UI Junior">
+                Postular en 1 clic
+              </button>
+              <span class="receipt-badge" id="receipt-ux-jr" hidden>
+                ✓ Enviado (Cód. #CE-8492)
+              </span>
+            </div>
+          </article>
+
+          <article class="card job-card">
+            <div class="card-top">
+              <div>
+                <span class="tag tag-neutral">78% Compatible</span>
+                <span class="tag tag-danger">⚠ Falta 1 requisito obligatorio</span>
+              </div>
+              <button class="btn-icon reminder-btn" data-job="Analista Funcional Trainee" aria-pressed="false">
+                🔔 Recordar fecha límite
+              </button>
+            </div>
+            <h3>Analista Funcional Trainee</h3>
+            <p class="company">Banco Soluciones · Remoto · S/ 1,800 / mes</p>
+            <div class="req-box req-missing">
+              <strong>✕ Prevención de error:</strong> Te falta <em>SQL Intermedio (Consultas JOIN)</em>. Completa el micro-curso sugerido para desbloquear esta postulación.
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-disabled" disabled aria-disabled="true">
+                Requisito pendiente (SQL)
+              </button>
+              <button class="btn btn-outline jump-course-btn">
+                Ver curso de cierre de brecha →
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Columna Lateral: Copiloto IA de Brechas Formativas + Control de Usuario -->
+        <aside class="card ai-panel" id="ai-seg1-panel" aria-label="Copiloto IA de Brechas Formativas">
+          <div class="ai-header">
+            <span class="ai-pill">🤖 Copiloto IA Explicable</span>
+            <h3>Ruta de Cierre de Brechas</h3>
+          </div>
+          <p class="small">
+            Basado en tus búsquedas recientes, adquirir estas competencias aumentaría tu compatibilidad laboral al <strong>95%</strong>:
+          </p>
+
+          <ul class="course-list">
+            <li class="course-item">
+              <div>
+                <strong>SQL Práctico para Analistas</strong>
+                <span class="small block">Certificación gratuita · 6 horas</span>
+              </div>
+              <button class="btn btn-accent btn-sm enroll-btn" data-course="SQL Práctico">Iniciar</button>
+            </li>
+            <li class="course-item">
+              <div>
+                <strong>Prototipado Accesible WCAG 2.2</strong>
+                <span class="small block">Taller con mentoría · 4 horas</span>
+              </div>
+              <button class="btn btn-accent btn-sm enroll-btn" data-course="Prototipado Accesible">Iniciar</button>
+            </li>
+          </ul>
+
+          <hr class="divider" />
+
+          <!-- Mecanismo de Control del Usuario sobre la IA -->
+          <div class="ai-control-box">
+            <h4>🎛 Control de criterios de la IA</h4>
+            <p class="small">Ajusta qué prioriza el algoritmo en tus recomendaciones:</p>
+            <label class="slider-label">
+              <span>Prioridad: Cercanía / Remoto (<strong id="val-modalidad">80%</strong>)</span>
+              <input type="range" id="slider-modalidad" min="0" max="100" value="80" />
+            </label>
+            <label class="slider-label">
+              <span>Prioridad: Remuneración (<strong id="val-salario">60%</strong>)</span>
+              <input type="range" id="slider-salario" min="0" max="100" value="60" />
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="toggle-ai-seg1" checked />
+              <span>Activar sugerencias automáticas de IA</span>
+            </label>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 2: SEGMENTO 2 - PROFESIONALES Y RECONVERSIÓN
+         Enfoque Desktop: Matriz comparativa multidimensional,
+         Control granular de privacidad y Motor IA de Habilidades
+         Transferibles manipulable por el usuario
+    ========================================================== -->
+    <section id="seg2" class="segment-view" aria-labelledby="seg2-heading" hidden>
+      <div class="section-header">
+        <div>
+          <span class="badge badge-primary">Segmento 2 · Profesionales con Experiencia y Reconversión</span>
+          <h2 id="seg2-heading">Comparador estratégico, privacidad y reconversión laboral</h2>
+          <p class="muted">Compara condiciones reales lado a lado, controla quién ve tus datos y explora nuevos sectores.</p>
+        </div>
+      </div>
+
+      <div class="grid-seg2">
+        <!-- Panel Izquierdo: Control Granular de Privacidad -->
+        <aside class="card privacy-panel" aria-label="Control de privacidad de documentos">
+          <h3>🔒 Privacidad de Perfil y Documentos</h3>
+          <p class="small">Tú decides exactamente qué información pueden ver las empresas antes de una entrevista:</p>
+
+          <div class="toggle-list">
+            <label class="switch-row">
+              <span>CV y experiencia laboral</span>
+              <input type="checkbox" class="privacy-toggle" data-item="CV y experiencia" checked />
+            </label>
+            <label class="switch-row">
+              <span>Certificados académicos</span>
+              <input type="checkbox" class="privacy-toggle" data-item="Certificados académicos" checked />
+            </label>
+            <label class="switch-row">
+              <span>Pretensión salarial actual</span>
+              <input type="checkbox" class="privacy-toggle" data-item="Pretensión salarial" />
+            </label>
+            <label class="switch-row">
+              <span>Ocultar perfil a mi empleador actual</span>
+              <input type="checkbox" class="privacy-toggle" data-item="Bloqueo empleador actual" checked />
+            </label>
+          </div>
+          <div class="privacy-summary" id="privacy-status">
+            Estado: <strong>3 de 4</strong> permisos activos. Tus documentos requieren aprobación explícita para descarga.
+          </div>
+        </aside>
+
+        <!-- Panel Derecho: Matriz Comparativa + Motor IA Reconversión -->
+        <div class="stack">
+          <div class="card">
+            <h3>📊 Matriz Comparativa de Oportunidades</h3>
+            <div class="table-responsive">
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th>Criterio</th>
+                    <th>Product Owner Digital<br><span class="small">FinTech Andina</span></th>
+                    <th>Líder de Experiencia Cliente<br><span class="small">Retail Corp</span></th>
+                    <th>Consultor de Transformación<br><span class="small">AgroTech Global (Nuevo Sector)</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Remuneración</strong></td>
+                    <td>S/ 6,500 + bono anual</td>
+                    <td>S/ 5,800 + vales</td>
+                    <td><strong>S/ 7,200</strong> + bono trimestral</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Modalidad</strong></td>
+                    <td>100% Remoto</td>
+                    <td>Híbrido (3 días oficina)</td>
+                    <td>Híbrido (1 día oficina)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Ubicación</strong></td>
+                    <td>Todo el país</td>
+                    <td>San Isidro, Lima</td>
+                    <td>Miraflores, Lima</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Beneficios clave</strong></td>
+                    <td>EPS 100%, horario flexible</td>
+                    <td>EPS 70%, descuentos</td>
+                    <td>EPS 100%, fondo capacitación</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Crecimiento</strong></td>
+                    <td>Línea a Product Manager</td>
+                    <td>Gerencia de Canal</td>
+                    <td>Dirección de Operaciones</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Motor IA de Reconversión Laboral con Control del Usuario -->
+          <div class="card ai-panel">
+            <div class="ai-header">
+              <span class="ai-pill">🤖 Motor IA de Reconversión Laboral</span>
+              <h3>Simulador de Habilidades Transferibles</h3>
+            </div>
+            <p class="small">
+              Selecciona o desmarca tus habilidades actuales para recalcular en tiempo real qué sectores alternativos son compatibles contigo:
+            </p>
+            <div class="skill-chips" id="skill-selector">
+              <label class="chip-check"><input type="checkbox" value="25" checked /> Gestión de proyectos ágiles</label>
+              <label class="chip-check"><input type="checkbox" value="25" checked /> Análisis de métricas KPI</label>
+              <label class="chip-check"><input type="checkbox" value="22" checked /> Investigación con usuarios</label>
+              <label class="chip-check"><input type="checkbox" value="20" /> Automatización de procesos</label>
+            </div>
+            <div class="reconversion-result">
+              <div>
+                <strong>Sector compatible detectado:</strong> Tecnología Agrícola (AgroTech) &amp; EdTech
+                <p class="small">Rol equivalente sugerido: <em>Consultor de Transformación Digital</em></p>
+              </div>
+              <div class="match-score" id="transfer-score">72% afín</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 3: SEGMENTO 3 - USUARIOS SENIOR / LECTURA FÁCIL
+         Enfoque Accesible: Tipografía amplia, línea de tiempo clara,
+         glosario integrado sin jerga y Asistente IA con aprobación
+         paso a paso
+    ========================================================== -->
+    <section id="seg3" class="segment-view" aria-labelledby="seg3-heading" hidden>
+      <div class="section-header">
+        <div>
+          <span class="badge badge-primary">Segmento 3 · Lectura Fácil y Acompañamiento Guiado</span>
+          <h2 id="seg3-heading">Seguimiento claro de tus postulaciones y ayuda paso a paso</h2>
+          <p class="muted">Sin términos complicados. Haz clic en cualquier palabra subrayada para ver su significado.</p>
+        </div>
+      </div>
+
+      <!-- 1. Rastreador Visual de Estado de Postulación -->
+      <div class="card tracker-card">
+        <h3>📍 Estado de tu postulación: Coordinador Administrativo</h3>
+        <p class="small">Empresa: <strong>Servicios Salud Integral</strong> · Última actualización: Hoy, 10:30 a.m.</p>
+
+        <ol class="stepper" aria-label="Progreso de postulación">
+          <li class="step done">
+            <span class="step-circle">✓</span>
+            <strong>1. CV Recibido</strong>
+            <span>10 Dic</span>
+          </li>
+          <li class="step done">
+            <span class="step-circle">✓</span>
+            <strong>2. Perfil Revisado</strong>
+            <span>11 Dic</span>
+          </li>
+          <li class="step current">
+            <span class="step-circle">3</span>
+            <strong>3. Entrevista Agendada</strong>
+            <span>Mañana 10:00 a.m.</span>
+          </li>
+          <li class="step">
+            <span class="step-circle">4</span>
+            <strong>4. Decisión Final</strong>
+            <span>Pendiente</span>
+          </li>
+        </ol>
+      </div>
+
+      <div class="grid-seg3">
+        <!-- 2. Oferta con Glosario Contextual Integrado -->
+        <div class="card">
+          <h3>📄 Oferta explicada en lenguaje sencillo</h3>
+          <p class="easy-text">
+            Buscamos una persona responsable para organizar agendas y atención al cliente en modalidad
+            <button type="button" class="glossary-term" data-def="Trabajo híbrido significa que trabajas 2 días desde tu casa por computadora y 3 días en la oficina.">trabajo híbrido</button>
+            con
+            <button type="button" class="glossary-term" data-def="Jornada completa es un horario regular de lunes a viernes, 8 horas al día.">jornada completa</button>
+            y beneficios de
+            <button type="button" class="glossary-term" data-def="Planilla completa incluye seguro de salud, gratificaciones en julio y diciembre, y vacaciones pagadas.">planilla completa</button>.
+          </p>
+
+          <div id="glossary-box" class="glossary-box" role="region" aria-live="polite">
+            💡 <strong>Glosario de ayuda:</strong> Haz clic en las palabras azuladas subrayadas de arriba para leer su significado en lenguaje sencillo.
+          </div>
+        </div>
+
+        <!-- 3. Asistente IA Guiado con Control y Confirmación Explícita -->
+        <div class="card ai-panel">
+          <div class="ai-header">
+            <span class="ai-pill">🤖 Asistente Guiado (Con tu permiso)</span>
+            <h3>Completar datos sin repetir información</h3>
+          </div>
+          <p class="easy-text">
+            Hemos recuperado tus datos guardados anteriormente. Revisa y confirma si deseas guardarlos:
+          </p>
+
+          <form id="easy-profile-form" class="easy-form">
+            <label>
+              <span>Nombre completo</span>
+              <input type="text" id="input-nombre" value="Carlos Alberto Mendoza" />
+            </label>
+            <label>
+              <span>Teléfono de contacto</span>
+              <input type="text" id="input-telefono" value="987 654 321" />
+            </label>
+            <div class="easy-actions">
+              <button type="button" id="read-aloud-btn" class="btn btn-outline">
+                🔊 Escuchar resumen en voz alta
+              </button>
+              <button type="submit" class="btn btn-primary">
+                ✓ Confirmar y guardar mis datos
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>Conecta Empleo</strong> · Prototipo UX/UI basado en Diseño Centrado en el Usuario (HCI · Regla de color 60-30-10).</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
